@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoiceLife — Speak Your World Into Existence</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #050508;
+    --deep: #0a0a14;
+    --mid: #111128;
+    --surface: #1a1a3a;
+    --border: #2a2a5a;
+    --gold: #f5c842;
+    --amber: #e8963a;
+    --cyan: #3af5e8;
+    --rose: #f53a7a;
+    --text: #e8e8f5;
+    --muted: #7878a8;
+    --accent: #6a5aff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Space Mono', monospace;
+    background: var(--void);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ─── HERO ─────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, #1a0a3a 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, #0a2a1a 0%, transparent 50%),
+      radial-gradient(ellipse 30% 30% at 10% 60%, #1a0a0a 0%, transparent 50%);
+  }
+
+  .grid-overlay {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(106,90,255,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(106,90,255,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    animation: gridPulse 8s ease-in-out infinite;
+  }
+
+  @keyframes gridPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: orbFloat 12s ease-in-out infinite;
+  }
+  .orb-1 { width: 500px; height: 500px; background: rgba(106,90,255,0.15); top: -100px; left: -100px; animation-delay: 0s; }
+  .orb-2 { width: 400px; height: 400px; background: rgba(58,245,232,0.08); bottom: -50px; right: -50px; animation-delay: -4s; }
+  .orb-3 { width: 300px; height: 300px; background: rgba(245,200,66,0.06); top: 40%; left: 40%; animation-delay: -8s; }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -20px) scale(1.05); }
+    66% { transform: translate(-20px, 30px) scale(0.95); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 900px;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .title-main { display: block; color: var(--text); }
+  .title-accent {
+    display: block;
+    background: linear-gradient(135deg, var(--gold), var(--amber), var(--rose));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--accent), #9a5aff);
+    color: white;
+    border: none;
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: all 0.3s;
+    position: relative;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute; inset: 2px;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    background: linear-gradient(135deg, #8a7aff, #7a5aee);
+    z-index: -1;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 20px 60px rgba(106,90,255,0.4); }
+
+  .btn-ghost {
+    padding: 1rem 2.5rem;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-3px); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTION BASE ──────────────────── */
+  section { padding: 6rem 2rem; position: relative; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-body {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 680px;
+  }
+
+  /* ─── SYSTEM OVERVIEW ───────────────── */
+  .system-section { background: var(--deep); }
+
+  .systems-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    margin-top: 4rem;
+    background: var(--border);
+  }
+
+  .system-card {
+    background: var(--deep);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+  .system-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--card-color, var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .system-card:hover::before { transform: scaleX(1); }
+  .system-card:hover { background: var(--mid); }
+
+  .card-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+  .card-num {
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--border);
+    font-family: 'Syne', sans-serif;
+    line-height: 1;
+    transition: color 0.4s;
+  }
+  .system-card:hover .card-num { color: var(--surface); }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+  .card-body {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* ─── GAME LOOP ─────────────────────── */
+  .loop-section { background: var(--void); }
+
+  .loop-diagram {
+    margin-top: 4rem;
+    position: relative;
+  }
+
+  .loop-ring {
+    width: min(600px, 90vw);
+    height: min(600px, 90vw);
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .ring-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 160px; height: 160px;
+    background: radial-gradient(circle, var(--accent), #3a2a8a);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(106,90,255,0.5), 0 0 120px rgba(106,90,255,0.2);
+    animation: centerPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes centerPulse {
+    0%, 100% { box-shadow: 0 0 60px rgba(106,90,255,0.5), 0 0 120px rgba(106,90,255,0.2); }
+    50% { box-shadow: 0 0 80px rgba(106,90,255,0.8), 0 0 160px rgba(106,90,255,0.3); }
+  }
+
+  .ring-center-icon { font-size: 2rem; }
+  .ring-center-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.9);
+    margin-top: 0.25rem;
+  }
+
+  .ring-orbit {
+    position: absolute; inset: 0;
+    animation: orbit 40s linear infinite;
+  }
+  .ring-orbit-rev {
+    position: absolute; inset: 20px;
+    animation: orbit 25s linear infinite reverse;
+  }
+
+  @keyframes orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .orbit-dot {
+    position: absolute;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    top: 50%; left: 50%;
+    margin: -4px;
+  }
+
+  .orbit-track {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(106,90,255,0.15);
+  }
+
+  .loop-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: var(--mid);
+    border: 1px solid var(--border);
+    padding: 1rem 1.25rem;
+    min-width: 140px;
+    text-align: center;
+    cursor: default;
+    transition: all 0.3s;
+  }
+  .loop-node:hover {
+    border-color: var(--node-color, var(--accent));
+    background: var(--surface);
+    box-shadow: 0 0 30px rgba(106,90,255,0.2);
+  }
+  .loop-node-icon { font-size: 1.5rem; display: block; margin-bottom: 0.25rem; }
+  .loop-node-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--node-color, var(--accent));
+    letter-spacing: 0.05em;
+  }
+
+  /* Node positions */
+  .node-1 { top: 5%; left: 50%; --node-color: var(--cyan); }
+  .node-2 { top: 27%; left: 90%; --node-color: var(--gold); }
+  .node-3 { top: 73%; left: 90%; --node-color: var(--amber); }
+  .node-4 { top: 95%; left: 50%; --node-color: var(--rose); }
+  .node-5 { top: 73%; left: 10%; --node-color: var(--accent); }
+  .node-6 { top: 27%; left: 10%; --node-color: var(--cyan); }
+
+  /* ─── AI MODEL ──────────────────────── */
+  .ai-section {
+    background: linear-gradient(180deg, var(--deep) 0%, var(--void) 100%);
+  }
+
+  .ai-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 4rem;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) { .ai-grid { grid-template-columns: 1fr; } }
+
+  .ai-panel {
+    background: var(--mid);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+  }
+
+  .ai-panel::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    opacity: 0.5;
+  }
+
+  .panel-header {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .signal-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .signal-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    width: 120px;
+    flex-shrink: 0;
+  }
+
+  .signal-track {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .signal-fill {
+    height: 100%;
+    background: var(--fill-color, var(--accent));
+    animation: fillPulse 3s ease-in-out infinite;
+    transition: width 0.5s ease;
+  }
+
+  @keyframes fillPulse {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+  }
+
+  .signal-val {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--fill-color, var(--accent));
+    width: 40px;
+    text-align: right;
+  }
+
+  .emotion-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .emotion-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.75rem;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .emotion-chip:hover {
+    border-color: var(--chip-color, var(--accent));
+    box-shadow: 0 0 20px rgba(106,90,255,0.2);
+  }
+  .emotion-chip-icon { font-size: 1.5rem; display: block; }
+  .emotion-chip-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-top: 0.25rem;
+    text-transform: uppercase;
+  }
+
+  /* ─── CONVERSATION FLOWS ────────────── */
+  .conv-section { background: var(--void); }
+
+  .conv-tabs {
+    display: flex;
+    gap: 0;
+    margin-top: 3rem;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+
+  .conv-tab {
+    padding: 0.75rem 1.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+  .conv-tab:hover { color: var(--text); }
+  .conv-tab.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .conv-panels { margin-top: 2rem; }
+  .conv-panel { display: none; }
+  .conv-panel.active { display: block; }
+
+  .scene-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: var(--mid);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  .scene-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--rose);
+    animation: blink 1.5s ease-in-out infinite;
+  }
+
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .scene-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text);
+    text-transform: uppercase;
+  }
+
+  .scene-meta {
+    margin-left: auto;
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+
+  .dialogue-window {
+    border: 1px solid var(--border);
+    background: var(--deep);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-height: 520px;
+    overflow-y: auto;
+  }
+
+  .dialogue-window::-webkit-scrollbar { width: 4px; }
+  .dialogue-window::-webkit-scrollbar-track { background: var(--deep); }
+  .dialogue-window::-webkit-scrollbar-thumb { background: var(--border); }
+
+  .msg {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    animation: msgAppear 0.4s ease-out;
+  }
+
+  @keyframes msgAppear {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .msg.player { flex-direction: row-reverse; }
+
+  .msg-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    border: 2px solid var(--border);
+  }
+
+  .msg.npc .msg-avatar { background: var(--mid); border-color: var(--accent); }
+  .msg.player .msg-avatar { background: linear-gradient(135deg, var(--accent), #9a5aff); border-color: transparent; }
+
+  .msg-content { max-width: 70%; }
+
+  .msg-name {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+  }
+
+  .msg-bubble {
+    padding: 0.875rem 1.125rem;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    background: var(--mid);
+    border: 1px solid var(--border);
+    position: relative;
+  }
+
+  .msg.player .msg-bubble {
+    background: var(--surface);
+    border-color: var(--accent);
+  }
+
+  .msg-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+
+  .tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid;
+    text-transform: uppercase;
+  }
+
+  .tag-tone { border-color: var(--cyan); color: var(--cyan); }
+  .tag-impact { border-color: var(--gold); color: var(--gold); }
+  .tag-emotion { border-color: var(--rose); color: var(--rose); }
+  .tag-result { border-color: var(--amber); color: var(--amber); background: rgba(232,150,58,0.1); }
+
+  .consequence-banner {
+    margin-top: 1rem;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(135deg, rgba(245,200,66,0.1), rgba(232,150,58,0.05));
+    border: 1px solid rgba(245,200,66,0.3);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .consequence-icon { font-size: 1.5rem; }
+  .consequence-text { flex: 1; }
+  .consequence-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .consequence-detail {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  /* ─── PROGRESSION ───────────────────── */
+  .prog-section { background: var(--deep); }
+
+  .levels-track {
+    margin-top: 4rem;
+    position: relative;
+  }
+
+  .level-bar-line {
+    position: absolute;
+    left: 60px;
+    top: 24px;
+    bottom: 24px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent), var(--rose));
+    opacity: 0.4;
+  }
+
+  .level-item {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    margin-bottom: 2.5rem;
+    position: relative;
+    cursor: default;
+    transition: all 0.3s;
+  }
+  .level-item:hover .level-card { border-color: var(--item-color, var(--accent)); }
+  .level-item:hover .level-node { transform: scale(1.2); }
+
+  .level-node {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--mid);
+    border: 2px solid var(--item-color, var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    z-index: 1;
+    transition: transform 0.3s;
+    box-shadow: 0 0 20px rgba(106,90,255,0.2);
+  }
+
+  .level-card {
+    flex: 1;
+    background: var(--mid);
+    border: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    transition: border-color 0.3s;
+  }
+
+  .level-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--item-color, var(--accent));
+    margin-bottom: 0.25rem;
+  }
+
+  .level-rank {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .level-desc {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .level-unlocks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .unlock-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.625rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+
+  .level-item:hover .unlock-tag {
+    border-color: var(--item-color, var(--accent));
+    color: var(--item-color, var(--accent));
+  }
+
+  /* ─── ECONOMY ───────────────────────── */
+  .econ-section { background: var(--void); }
+
+  .econ-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    margin-top: 4rem;
+    background: var(--border);
+  }
+
+  @media (max-width: 768px) { .econ-grid { grid-template-columns: 1fr; } }
+
+  .econ-card {
+    background: var(--void);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: background 0.3s;
+  }
+  .econ-card:hover { background: var(--deep); }
+
+  .econ-icon { font-size: 3rem; display: block; margin-bottom: 1rem; }
+  .econ-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .econ-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--econ-color, var(--gold));
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+  .econ-desc {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ─── MULTIPLAYER ───────────────────── */
+  .multi-section { background: var(--deep); }
+
+  .mission-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+
+  .mission-card {
+    background: var(--void);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: all 0.4s;
+    position: relative;
+  }
+  .mission-card:hover {
+    border-color: var(--mission-color, var(--accent));
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  .mission-header {
+    background: var(--mid);
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .mission-type {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mission-color, var(--accent));
+  }
+
+  .mission-players {
+    display: flex;
+    gap: -8px;
+  }
+
+  .player-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    margin-left: -8px;
+  }
+
+  .mission-body { padding: 1.5rem; }
+  .mission-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .mission-desc {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .mission-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-pip {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .mission-reward {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .reward-val {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* ─── CITIES ────────────────────────── */
+  .cities-section { background: var(--void); }
+
+  .cities-row {
+    display: flex;
+    gap: 1.5px;
+    margin-top: 4rem;
+    overflow-x: auto;
+    background: var(--border);
+    padding-bottom: 1.5px;
+  }
+
+  .city-card {
+    flex: 1;
+    min-width: 200px;
+    background: var(--deep);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: all 0.4s;
+  }
+  .city-card:hover { background: var(--mid); }
+  .city-card.locked { opacity: 0.4; }
+
+  .city-bg {
+    position: absolute; inset: 0;
+    font-size: 8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.04;
+    filter: blur(2px);
+    transition: opacity 0.4s;
+  }
+  .city-card:hover .city-bg { opacity: 0.08; }
+
+  .city-icon { font-size: 2.5rem; display: block; margin-bottom: 1rem; position: relative; z-index: 1; }
+  .city-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    position: relative; z-index: 1;
+  }
+  .city-req {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    position: relative; z-index: 1;
+  }
+  .city-locked-icon {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    font-size: 1rem;
+    opacity: 0.5;
+  }
+
+  /* ─── MEMORY SYSTEM ─────────────────── */
+  .mem-section { background: var(--deep); }
+
+  .memory-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+
+  .memory-card {
+    background: var(--void);
+    border: 1px solid var(--border);
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .memory-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--mem-color, var(--accent));
+  }
+
+  .memory-date {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .memory-event {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .memory-impact {
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .memory-effect {
+    margin-top: 0.75rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mem-color, var(--accent));
+  }
+
+  /* ─── FOOTER ────────────────────────── */
+  .footer {
+    padding: 4rem 2rem;
+    text-align: center;
+    background: var(--void);
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--gold), var(--amber));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+  }
+
+  .footer-tagline {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .footer-link {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-link:hover { color: var(--text); }
+
+  /* ─── SCROLLBAR ─────────────────────── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--void); }
+  ::-webkit-scrollbar-thumb { background: var(--border); }
+
+  /* ─── DIVIDERS ──────────────────────── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  .stat-row {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--gold), var(--amber));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-overlay"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-content">
+    <p class="hero-tag">AI-Powered English Speaking Simulation</p>
+    <h1 class="hero-title">
+      <span class="title-main">Voice</span>
+      <span class="title-accent">Life</span>
+    </h1>
+    <p class="hero-sub">Every word you speak builds your world. Every silence costs you an opportunity. Talk your way from unemployed to global leader — one conversation at a time.</p>
+    <div class="hero-cta">
+      <button class="btn-primary">Begin Your Story →</button>
+      <button class="btn-ghost">System Design ↓</button>
+    </div>
+    <div class="stat-row" style="justify-content:center">
+      <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Unique Life Paths</span></div>
+      <div class="stat"><span class="stat-num">50+</span><span class="stat-label">AI Characters</span></div>
+      <div class="stat"><span class="stat-num">12</span><span class="stat-label">World Cities</span></div>
+      <div class="stat"><span class="stat-num">3</span><span class="stat-label">Core Currencies</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════ SYSTEM OVERVIEW ═══════════════════ -->
+<section class="system-section">
+  <div class="container">
+    <p class="section-label">Core Architecture</p>
+    <h2 class="section-title">Six Interlocking Systems</h2>
+    <p class="section-body">VoiceLife is not a language app. It is a life simulation engine where the only input method is the human voice. Six AI systems run simultaneously, analyzing every utterance and transforming it into persistent consequences.</p>
+
+    <div class="systems-grid">
+      <div class="system-card" style="--card-color: var(--cyan)">
+        <span class="card-num">01</span>
+        <span class="card-icon">🎙️</span>
+        <h3 class="card-title">Speech Intelligence Engine</h3>
+        <p class="card-body">Real-time analysis of tone, pace, vocabulary richness, filler word frequency, grammatical accuracy, and emotional resonance. Goes beyond correct words to evaluate how you say them.</p>
+      </div>
+      <div class="system-card" style="--card-color: var(--gold)">
+        <span class="card-num">02</span>
+        <span class="card-icon">🧠</span>
+        <h3 class="card-title">Persistent Memory Graph</h3>
+        <p class="card-body">Every NPC maintains a dynamic memory graph of past interactions. A lie told in Week 1 resurfaces in Week 8. A favor remembered. A grudge built. Characters evolve based on your history.</p>
+      </div>
+      <div class="system-card" style="--card-color: var(--amber)">
+        <span class="card-num">03</span>
+        <span class="card-icon">🌍</span>
+        <h3 class="card-title">Life Simulation Model</h3>
+        <p class="card-body">A full economic and social model runs in the background — job markets shift, relationships decay without maintenance, cities unlock at reputation thresholds, and random events disrupt plans.</p>
+      </div>
+      <div class="system-card" style="--card-color: var(--rose)">
+        <span class="card-num">04</span>
+        <span class="card-icon">😮</span>
+        <h3 class="card-title">Emotional AI Characters</h3>
+        <p class="card-body">NPCs have mood states, personal goals, and trust levels. They react to your confidence, empathy, and consistency — not just your words. An anxious character needs reassurance, not information.</p>
+      </div>
+      <div class="system-card" style="--card-color: var(--accent)">
+        <span class="card-num">05</span>
+        <span class="card-icon">📊</span>
+        <h3 class="card-title">Reputation Economy</h3>
+        <p class="card-body">Three core currencies — Reputation, Confidence, and Communication Impact — replace traditional XP. These fluctuate in real time and determine what opportunities, cities, and missions become available.</p>
+      </div>
+      <div class="system-card" style="--card-color: var(--cyan)">
+        <span class="card-num">06</span>
+        <span class="card-icon">🤝</span>
+        <h3 class="card-title">Multiplayer Voice Missions</h3>
+        <p class="card-body">Synchronous multiplayer rooms where 2–6 players must coordinate, negotiate, and present using only voice to solve time-pressured missions — pitches, emergency calls, cultural negotiations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ GAME LOOP ═══════════════════ -->
+<section class="loop-section">
+  <div class="container">
+    <p class="section-label">Core Gameplay Loop</p>
+    <h2 class="section-title">The Living Cycle</h2>
+    <p class="section-body">Every session follows a dynamic cycle. No two loops feel the same — the world's state determines which conversations are available, which emergencies arise, and what hangs in the balance.</p>
+
+    <div class="loop-diagram">
+      <div class="loop-ring">
+        <div class="orbit-track" style="inset: 0"></div>
+        <div class="orbit-track" style="inset: 30px; border-color: rgba(106,90,255,0.08)"></div>
+        <div class="ring-orbit">
+          <div class="orbit-dot" style="transform: translate(calc(min(300px,45vw) - 4px), -4px)"></div>
+        </div>
+        <div class="ring-orbit-rev">
+          <div class="orbit-dot" style="transform: translate(calc(min(270px,40.5vw) - 4px), -4px); background: var(--gold)"></div>
+        </div>
+
+        <div class="ring-center">
+          <span class="ring-center-icon">🎙️</span>
+          <span class="ring-center-text">YOU SPEAK</span>
+        </div>
+
+        <div class="loop-node node-1" style="--node-color: var(--cyan)">
+          <span class="loop-node-icon">🌅</span>
+          <span class="loop-node-label">New Day Begins</span>
+        </div>
+        <div class="loop-node node-2" style="--node-color: var(--gold)">
+          <span class="loop-node-icon">📋</span>
+          <span class="loop-node-label">Events Appear</span>
+        </div>
+        <div class="loop-node node-3" style="--node-color: var(--amber)">
+          <span class="loop-node-icon">💬</span>
+          <span class="loop-node-label">Conversations</span>
+        </div>
+        <div class="loop-node node-4" style="--node-color: var(--rose)">
+          <span class="loop-node-icon">⚡</span>
+          <span class="loop-node-label">Consequences</span>
+        </div>
+        <div class="loop-node node-5" style="--node-color: var(--accent)">
+          <span class="loop-node-icon">📈</span>
+          <span class="loop-node-label">Stats Update</span>
+        </div>
+        <div class="loop-node node-6" style="--node-color: var(--cyan)">
+          <span class="loop-node-icon">🔓</span>
+          <span class="loop-node-label">World Evolves</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+        <div style="background: var(--mid); border: 1px solid var(--border); padding: 1.5rem;">
+          <div style="font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--cyan); letter-spacing: 0.1em; margin-bottom: 0.75rem;">① DAILY BRIEF</div>
+          <p style="font-family: 'Crimson Pro', serif; font-size: 0.95rem; color: var(--muted); line-height: 1.6;">Each morning, 3–5 time-sensitive events are generated. A job interview. A networking call. A team conflict. A client presentation. You choose what to tackle and in what order.</p>
+        </div>
+        <div style="background: var(--mid); border: 1px solid var(--border); padding: 1.5rem;">
+          <div style="font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--gold); letter-spacing: 0.1em; margin-bottom: 0.75rem;">② LIVE DIALOGUE</div>
+          <p style="font-family: 'Crimson Pro', serif; font-size: 0.95rem; color: var(--muted); line-height: 1.6;">You speak to AI characters in real time. They respond based on content, tone, confidence, and memory. No scripts. No right answers. Every session is emergent and unrepeatable.</p>
+        </div>
+        <div style="background: var(--mid); border: 1px solid var(--border); padding: 1.5rem;">
+          <div style="font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--amber); letter-spacing: 0.1em; margin-bottom: 0.75rem;">③ CONSEQUENCES</div>
+          <p style="font-family: 'Crimson Pro', serif; font-size: 0.95rem; color: var(--muted); line-height: 1.6;">Within seconds of a conversation ending, the world updates. You got the job or you didn't. The contact warmed up or went cold. Money arrived. A door closed. The city map shifts.</p>
+        </div>
+        <div style="background: var(--mid); border: 1px solid var(--border); padding: 1.5rem;">
+          <div style="font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--rose); letter-spacing: 0.1em; margin-bottom: 0.75rem;">④ WORLD SHIFT</div>
+          <p style="font-family: 'Crimson Pro', serif; font-size: 0.95rem; color: var(--muted); line-height: 1.6;">Each week, macro events change the landscape. Industry downturns. Political tensions. A viral moment. Multiplayer missions open. New city thresholds are crossed. The story evolves.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ AI BEHAVIOR ═══════════════════ -->
+<section class="ai-section">
+  <div class="container">
+    <p class="section-label">AI Behavior Model</p>
+    <h2 class="section-title">Characters That Remember You</h2>
+    <p class="section-body">VoiceLife's AI characters are not chatbots. They are persistent agents with goals, moods, memories, and emotional intelligence. They respond to how you make them feel, not just what you say.</p>
+
+    <div class="ai-grid">
+      <div>
+        <div class="ai-panel">
+          <div class="panel-header">🎯 Speech Analysis Dimensions</div>
+
+          <div class="signal-bar">
+            <span class="signal-label">Confidence</span>
+            <div class="signal-track"><div class="signal-fill" style="width: 72%; --fill-color: var(--cyan);"></div></div>
+            <span class="signal-val" style="--fill-color: var(--cyan)">72%</span>
+          </div>
+          <div class="signal-bar">
+            <span class="signal-label">Clarity</span>
+            <div class="signal-track"><div class="signal-fill" style="width: 88%; --fill-color: var(--gold); animation-delay: 0.5s;"></div></div>
+            <span class="signal-val" style="--fill-color: var(--gold)">88%</span>
+          </div>
+          <div class="signal-bar">
+            <span class="signal-label">Warmth</span>
+            <div class="signal-track"><div class="signal-fill" style="width: 45%; --fill-color: var(--rose); animation-delay: 1s;"></div></div>
+            <span class="signal-val" style="--fill-color: var(--rose)">45%</span>
+          </div>
+          <div class="signal-bar">
+            <span class="signal-label">Pace Control</span>
+            <div class="signal-track"><div class="signal-fill" style="width: 61%; --fill-color: var(--amber); animation-delay: 1.5s;"></div></div>
+            <span class="signal-val" style="--fill-color: var(--amber)">61%</span>
+          </div>
+          <div class="signal-bar">
+            <span class="signal-label">Vocabulary</span>
+            <div class="signal-track"><div class="signal-fill" style="width: 79%; --fill-color: var(--accent); animation-delay: 2s;"></div></div>
+            <span class="signal-val" style="--fill-color: var(--accent)">79%</span>
+          </div>
+          <div class="signal-bar">
+            <span class="signal-label">Filler Words</span>
+            <div class="signal-track"><div class="signal-fill" style="width: 23%; --fill-color: #ff6b6b; animation-delay: 2.5s;"></div></div>
+            <span class="signal-val" style="--fill-color: #ff6b6b">23%</span>
+          </div>
+          <div class="signal-bar">
+            <span class="signal-label">Persuasion</span>
+            <div class="signal-track"><div class="signal-fill" style="width: 55%; --fill-color: var(--cyan); animation-delay: 3s;"></div></div>
+            <span class="signal-val" style="--fill-color: var(--cyan)">55%</span>
+          </div>
+        </div>
+
+        <div class="ai-panel" style="margin-top: 1.5px;">
+          <div class="panel-header">🧬 Character Memory Architecture</div>
+          <p style="font-family: 'Crimson Pro', serif; font-size: 1rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.25rem;">Each NPC maintains four memory layers that decay or strengthen over time based on your interactions:</p>
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <div style="display: flex; gap: 1rem; align-items: center;">
+              <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); flex-shrink: 0;"></span>
+              <span style="font-family: 'Crimson Pro', serif; font-size: 0.95rem; color: var(--muted); line-height: 1.5;"><strong style="color: var(--text)">Episodic Memory</strong> — specific events ("you apologized to me last Tuesday")</span>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+              <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0;"></span>
+              <span style="font-family: 'Crimson Pro', serif; font-size: 0.95rem; color: var(--muted); line-height: 1.5;"><strong style="color: var(--text)">Emotional Memory</strong> — how you made them feel across time</span>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+              <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--rose); flex-shrink: 0;"></span>
+              <span style="font-family: 'Crimson Pro', serif; font-size: 0.95rem; color: var(--muted); line-height: 1.5;"><strong style="color: var(--text)">Reputation Memory</strong> — what others have told them about you</span>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+              <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--amber); flex-shrink: 0;"></span>
+              <span style="font-family: 'Crimson Pro', serif; font-size: 0.95rem; color: var(--muted); line-height: 1.5;"><strong style="color: var(--text)">Semantic Memory</strong> — promises, commitments, and contradictions</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="ai-panel">
+          <div class="panel-header">💭 Character Emotional States</div>
+          <div class="emotion-grid">
+            <div class="emotion-chip" style="--chip-color: var(--gold)">
+              <span class="emotion-chip-icon">😤</span>
+              <span class="emotion-chip-label">Skeptical</span>
+            </div>
+            <div class="emotion-chip" style="--chip-color: var(--cyan)">
+              <span class="emotion-chip-icon">🤔</span>
+              <span class="emotion-chip-label">Curious</span>
+            </div>
+            <div class="emotion-chip" style="--chip-color: var(--rose)">
+              <span class="emotion-chip-icon">😠</span>
+              <span class="emotion-chip-label">Guarded</span>
+            </div>
+            <div class="emotion-chip" style="--chip-color: var(--amber)">
+              <span class="emotion-chip-icon">😊</span>
+              <span class="emotion-chip-label">Warm</span>
+            </div>
+            <div class="emotion-chip" style="--chip-color: var(--accent)">
+              <span class="emotion-chip-icon">😰</span>
+              <span class="emotion-chip-label">Anxious</span>
+            </div>
+            <div class="emotion-chip" style="--chip-color: var(--cyan)">
+              <span class="emotion-chip-icon">🎯</span>
+              <span class="emotion-chip-label">Focused</span>
+            </div>
+            <div class="emotion-chip" style="--chip-color: var(--rose)">
+              <span class="emotion-chip-icon">😒</span>
+              <span class="emotion-chip-label">Bored</span>
+            </div>
+            <div class="emotion-chip" style="--chip-color: var(--gold)">
+              <span class="emotion-chip-icon">🤩</span>
+              <span class="emotion-chip-label">Impressed</span>
+            </div>
+            <div class="emotion-chip" style="--chip-color: var(--amber)">
+              <span class="emotion-chip-icon">😔</span>
+              <span class="emotion-chip-label">Disappointed</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-panel" style="margin-top: 1.5px;">
+          <div class="panel-header">🔁 Adaptive Response Logic</div>
+          <p style="font-family: 'Crimson Pro', serif; font-size: 1rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.25rem;">Each AI character weighs your speech against their current emotional state, memory graph, and personal agenda before deciding how to respond:</p>
+
+          <div style="font-family: 'Space Mono', monospace; font-size: 0.7rem; color: var(--accent); background: var(--void); border: 1px solid var(--border); padding: 1.25rem; line-height: 2;">
+            <span style="color: var(--muted)">// Character Response Formula</span><br>
+            response = f(<br>
+            &nbsp;&nbsp;<span style="color: var(--gold)">speech_analysis</span>,<br>
+            &nbsp;&nbsp;<span style="color: var(--cyan)">emotion_state</span>,<br>
+            &nbsp;&nbsp;<span style="color: var(--rose)">memory_weight</span> × <span style="color: var(--amber)">trust_level</span>,<br>
+            &nbsp;&nbsp;<span style="color: var(--accent)">personal_goals</span>,<br>
+            &nbsp;&nbsp;<span style="color: var(--muted)">social_context</span><br>
+            )
+          </div>
+        </div>
+
+        <div class="ai-panel" style="margin-top: 1.5px;">
+          <div class="panel-header">👥 50+ Unique NPCs</div>
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem;">
+            <div style="text-align: center; padding: 0.75rem; background: var(--surface); border: 1px solid var(--border);">
+              <div style="font-size: 1.5rem;">👔</div>
+              <div style="font-size: 0.6rem; color: var(--muted); letter-spacing: 0.08em; margin-top: 0.25rem; text-transform: uppercase;">CEO</div>
+            </div>
+            <div style="text-align: center; padding: 0.75rem; background: var(--surface); border: 1px solid var(--border);">
+              <div style="font-size: 1.5rem;">🧑‍💼</div>
+              <div style="font-size: 0.6rem; color: var(--muted); letter-spacing: 0.08em; margin-top: 0.25rem; text-transform: uppercase;">Recruiter</div>
+            </div>
+            <div style="text-align: center; padding: 0.75rem; background: var(--surface); border: 1px solid var(--border);">
+              <div style="font-size: 1.5rem;">🤵</div>
+              <div style="font-size: 0.6rem; color: var(--muted); letter-spacing: 0.08em; margin-top: 0.25rem; text-transform: uppercase;">Investor</div>
+            </div>
+            <div style="text-align: center; padding: 0.75rem; background: var(--surface); border: 1px solid var(--border);">
+              <div style="font-size: 1.5rem;">👩‍🏫</div>
+              <div style="font-size: 0.6rem; color: var(--muted); letter-spacing: 0.08em; margin-top: 0.25rem; text-transform: uppercase;">Mentor</div>
+            </div>
+            <div style="text-align: center; padding: 0.75rem; background: var(--surface); border: 1px solid var(--border);">
+              <div style="font-size: 1.5rem;">🕵️</div>
+              <div style="font-size: 0.6rem; color: var(--muted); letter-spacing: 0.08em; margin-top: 0.25rem; text-transform: uppercase;">Rival</div>
+            </div>
+            <div style="text-align: center; padding: 0.75rem; background: var(--surface); border: 1px solid var(--border);">
+              <div style="font-size: 1.5rem;">🎤</div>
+              <div style="font-size: 0.6rem; color: var(--muted); letter-spacing: 0.08em; margin-top: 0.25rem; text-transform: uppercase;">Reporter</div>
+            </div>
+            <div style="text-align: center; padding: 0.75rem; background: var(--surface); border: 1px solid var(--border);">
+              <div style="font-size: 1.5rem;">👨‍⚖️</div>
+              <div style="font-size: 0.6rem; color: var(--muted); letter-spacing: 0.08em; margin-top: 0.25rem; text-transform: uppercase;">Diplomat</div>
+            </div>
+            <div style="text-align: center; padding: 0.75rem; background: var(--surface); border: 1px solid var(--border);">
+              <div style="font-size: 1.5rem;">+42</div>
+              <div style="font-size: 0.6rem; color: var(--muted); letter-spacing: 0.08em; margin-top: 0.25rem; text-transform: uppercase;">More</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ CONVERSATION FLOWS ═══════════════════ -->
+<section class="conv-section">
+  <div class="container">
+    <p class="section-label">Real-Time Conversation Flows</p>
+    <h2 class="section-title">Sample Scenarios</h2>
+    <p class="section-body">Every scenario below is generated dynamically. The AI responds to what you actually say — confident, hesitant, warm, cold. Watch how different approaches produce radically different outcomes.</p>
+
+    <div class="conv-tabs">
+      <button class="conv-tab active" onclick="showTab('job')">🎯 Job Interview</button>
+      <button class="conv-tab" onclick="showTab('network')">🤝 Networking Call</button>
+      <button class="conv-tab" onclick="showTab('crisis')">🚨 Crisis Presentation</button>
+      <button class="conv-tab" onclick="showTab('pitch')">💡 Investor Pitch</button>
+    </div>
+
+    <div class="conv-panels">
+
+      <!-- JOB INTERVIEW -->
+      <div class="conv-panel active" id="panel-job">
+        <div class="scene-header">
+          <div class="scene-dot"></div>
+          <span class="scene-title">Downtown Office — First Interview with Sarah Chen, Head of Product</span>
+          <span class="scene-meta">WEEK 1 · ₹0 SALARY · REPUTATION: 12</span>
+        </div>
+        <div class="dialogue-window">
+          <div class="msg npc">
+            <div class="msg-avatar">👩‍💼</div>
+            <div class="msg-content">
+              <div class="msg-name">Sarah Chen · Skeptical 😤 · Trust: 30%</div>
+              <div class="msg-bubble">"Tell me — why should I hire someone with no formal experience for a role this competitive? I've had MBAs apply for this position."</div>
+            </div>
+          </div>
+
+          <div class="msg player">
+            <div class="msg-avatar">🎙️</div>
+            <div class="msg-content">
+              <div class="msg-name">You · <em style="font-family: 'Crimson Pro', serif;">spoke confidently, made eye contact, clear pace</em></div>
+              <div class="msg-bubble">"Because MBAs have studied how businesses work. I've built three small ones and failed two of them. That failure taught me things no classroom could — like how to recover a client relationship at 11pm before a deadline."</div>
+              <div class="msg-tags">
+                <span class="tag tag-tone">Confident ↑</span>
+                <span class="tag tag-impact">Storytelling ✓</span>
+                <span class="tag tag-emotion">Authentic</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="msg npc">
+            <div class="msg-avatar">👩‍💼</div>
+            <div class="msg-content">
+              <div class="msg-name">Sarah Chen · Curious 🤔 · Trust: 52% (+22)</div>
+              <div class="msg-bubble">"Interesting. Tell me about one of those failures. Not the recovery — the actual failure moment. Where did it go wrong?"</div>
+            </div>
+          </div>
+
+          <div class="msg player">
+            <div class="msg-avatar">🎙️</div>
+            <div class="msg-content">
+              <div class="msg-name">You · <em style="font-family: 'Crimson Pro', serif;">voice slightly quieter, pace slowed with reflection</em></div>
+              <div class="msg-bubble">"I stopped listening to the customer because I was in love with my solution. I kept building features no one asked for. By the time I noticed the churn, I had no budget to fix it. I shut it down six months too late."</div>
+              <div class="msg-tags">
+                <span class="tag tag-tone">Vulnerable ↑</span>
+                <span class="tag tag-impact">Self-Awareness ✓</span>
+                <span class="tag tag-emotion">Honest</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="msg npc">
+            <div class="msg-avatar">👩‍💼</div>
+            <div class="msg-content">
+              <div class="msg-name">Sarah Chen · Impressed 🤩 · Trust: 78% (+26)</div>
+              <div class="msg-bubble">"That's exactly the kind of self-awareness I'm looking for. Most candidates describe their failures as 'learning experiences.' You just described the feeling of it. Can you come back Thursday for a second round?"</div>
+            </div>
+          </div>
+
+          <div class="consequence-banner">
+            <div class="consequence-icon">🎉</div>
+            <div class="consequence-text">
+              <div class="consequence-title">Second Interview Secured</div>
+              <div class="consequence-detail">Sarah's trust moved from 30% → 78% through vulnerability and specificity. Reputation +18. VoiceCoin +200 (opportunity bonus). Sarah will remember your failure story in all future interactions.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NETWORKING -->
+      <div class="conv-panel" id="panel-network">
+        <div class="scene-header">
+          <div class="scene-dot" style="background: var(--gold)"></div>
+          <span class="scene-title">Virtual Coffee Chat — Marcus Okafor, Industry Connector</span>
+          <span class="scene-meta">WEEK 3 · ₹45K SALARY · REPUTATION: 38</span>
+        </div>
+        <div class="dialogue-window">
+          <div class="msg npc">
+            <div class="msg-avatar">🤵</div>
+            <div class="msg-content">
+              <div class="msg-name">Marcus Okafor · Guarded 😒 · Trust: 20%</div>
+              <div class="msg-bubble">"I get a lot of these calls. You have ten minutes. What do you actually want from me — and please, don't say 'advice.' Everyone wants advice."</div>
+            </div>
+          </div>
+
+          <div class="msg player">
+            <div class="msg-avatar">🎙️</div>
+            <div class="msg-content">
+              <div class="msg-name">You · <em style="font-family: 'Crimson Pro', serif;">direct tone, no filler words, strong opener</em></div>
+              <div class="msg-bubble">"Honestly? I want an introduction to Priya Sharma at Elevate Ventures. I've read your work on the fintech ecosystem and I think you know her. I'm not asking for a recommendation — just a thirty-second email so the name is familiar when I reach out."</div>
+              <div class="msg-tags">
+                <span class="tag tag-tone">Direct ↑↑</span>
+                <span class="tag tag-impact">Specific Ask ✓</span>
+                <span class="tag tag-emotion">Respectful</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="msg npc">
+            <div class="msg-avatar">🤵</div>
+            <div class="msg-content">
+              <div class="msg-name">Marcus Okafor · Focused 🎯 · Trust: 55% (+35)</div>
+              <div class="msg-bubble">"Most people dance around the ask for fifteen minutes. I respect that. What will you say to Priya — give me the pitch. Right now. Sixty seconds."</div>
+            </div>
+          </div>
+
+          <div class="consequence-banner">
+            <div class="consequence-icon">⚡</div>
+            <div class="consequence-text">
+              <div class="consequence-title">SPONTANEOUS CHALLENGE TRIGGERED</div>
+              <div class="consequence-detail">You have 60 real-world seconds to deliver a compelling elevator pitch. Your tone, pace, and confidence will be scored. Marcus's trust hinges on this moment.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CRISIS -->
+      <div class="conv-panel" id="panel-crisis">
+        <div class="scene-header">
+          <div class="scene-dot" style="background: var(--rose)"></div>
+          <span class="scene-title">EMERGENCY — All-Hands Meeting, Product Data Breach</span>
+          <span class="scene-meta">WEEK 11 · MANAGER ROLE · REPUTATION: 67 · TIME LEFT: 4:30</span>
+        </div>
+        <div class="dialogue-window">
+          <div class="msg npc">
+            <div class="msg-avatar">😰</div>
+            <div class="msg-content">
+              <div class="msg-name">Team (5 people) · Anxious · Morale: 34%</div>
+              <div class="msg-bubble">"The client is calling every five minutes. We have no explanation for why their data was exposed. Someone needs to address the room. What do we say to them? To the press?"</div>
+            </div>
+          </div>
+
+          <div class="msg player">
+            <div class="msg-avatar">🎙️</div>
+            <div class="msg-content">
+              <div class="msg-name">You · <em style="font-family: 'Crimson Pro', serif;">calm, slow pace, authoritative but not cold</em></div>
+              <div class="msg-bubble">"Right now we do one thing: we call the client before the press does. Here's what we say — exactly this — 'We are aware of the issue. We have isolated the breach. We are putting three engineers on it for the next twelve hours and we will give you a written status every two hours.' That's it. No speculation. No apology yet. Just control."</div>
+              <div class="msg-tags">
+                <span class="tag tag-tone">Authoritative ↑↑</span>
+                <span class="tag tag-impact">Crisis Leadership ✓✓</span>
+                <span class="tag tag-emotion">Calm Under Pressure</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="msg npc">
+            <div class="msg-avatar">😊</div>
+            <div class="msg-content">
+              <div class="msg-name">Team (5 people) · Rallied · Morale: 61% (+27)</div>
+              <div class="msg-bubble">"Okay. Okay, yes. That's clear. Who leads the client call — you or Raj?"</div>
+            </div>
+          </div>
+
+          <div class="consequence-banner">
+            <div class="consequence-icon">🏅</div>
+            <div class="consequence-text">
+              <div class="consequence-title">Leadership Moment Recognized</div>
+              <div class="consequence-detail">Your calm authority under pressure raised team morale by 27%. Reputation +32 (Crisis Management). Board now aware of your response. Promotion track opened. VoiceCoin +850.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PITCH -->
+      <div class="conv-panel" id="panel-pitch">
+        <div class="scene-header">
+          <div class="scene-dot" style="background: var(--accent)"></div>
+          <span class="scene-title">Investor Pitch — Priya Sharma, Elevate Ventures (₹2CR Ask)</span>
+          <span class="scene-meta">WEEK 19 · FOUNDER STAGE · REPUTATION: 89 · TOKYO UNLOCKED</span>
+        </div>
+        <div class="dialogue-window">
+          <div class="msg npc">
+            <div class="msg-avatar">👩‍💼</div>
+            <div class="msg-content">
+              <div class="msg-name">Priya Sharma · Skeptical 😤 · Trust: 40% · Marcus vouched for you (+15)</div>
+              <div class="msg-bubble">"I've seen 400 pitches this year. Most founders fall apart in the first objection. So let me give you one: your market size calculation is optimistic by a factor of three. Defend it — or pivot your ask."</div>
+            </div>
+          </div>
+
+          <div class="msg player">
+            <div class="msg-avatar">🎙️</div>
+            <div class="msg-content">
+              <div class="msg-name">You · <em style="font-family: 'Crimson Pro', serif;">paused 2 seconds before answering — not weak, thoughtful</em></div>
+              <div class="msg-bubble">"You're right that the TAM is aggressive. We modeled it assuming regulatory change in three APAC markets by 2026 — which I'd say is 60% likely given the lobbying data. But here's the thing: even if the market is a third of what we projected, we only need 0.4% of it to hit Series A metrics. So I'm not defending the TAM — I'm telling you the TAM is irrelevant to your return on this check."</div>
+              <div class="msg-tags">
+                <span class="tag tag-tone">Composed ↑</span>
+                <span class="tag tag-impact">Reframe Mastery ✓✓</span>
+                <span class="tag tag-emotion">Unshakeable</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="msg npc">
+            <div class="msg-avatar">👩‍💼</div>
+            <div class="msg-content">
+              <div class="msg-name">Priya Sharma · Impressed 🤩 · Trust: 74% (+34)</div>
+              <div class="msg-bubble">"That's the first time this month a founder redirected an objection without getting defensive. Send me the data room. Let's schedule a partner meeting."</div>
+            </div>
+          </div>
+
+          <div class="consequence-banner">
+            <div class="consequence-icon">🚀</div>
+            <div class="consequence-text">
+              <div class="consequence-title">Investment Track Opened — Partner Meeting Scheduled</div>
+              <div class="consequence-detail">Priya moves to Partner Meeting stage. Reputation +45 (Investor Grade). VoiceCoin +5,000. Singapore City unlocked. Your pitch will be referenced in future conversations with her network.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PROGRESSION ═══════════════════ -->
+<section class="prog-section">
+  <div class="container">
+    <p class="section-label">Progression Economy</p>
+    <h2 class="section-title">No Levels. Only Reputation.</h2>
+    <p class="section-body">VoiceLife replaces XP with a three-currency reputation economy. Reputation, Confidence, and Communication Impact fluctuate based on how you speak — and how the world perceives you.</p>
+
+    <div class="levels-track">
+      <div class="level-bar-line"></div>
+
+      <div class="level-item" style="--item-color: var(--muted)">
+        <div class="level-node" style="border-color: var(--muted)">🏠</div>
+        <div class="level-card">
+          <div class="level-title">The Arrival</div>
+          <div class="level-rank">REPUTATION: 0–20 · CITY: Home Town</div>
+          <div class="level-desc">You have nothing but a voice. Your first conversations — the corner shop owner, the neighbor who runs a small business — teach you the basics of introduction, small talk, and asking for opportunities. The world is small and forgiving.</div>
+          <div class="level-unlocks">
+            <span class="unlock-tag">Small Talk Quests</span>
+            <span class="unlock-tag">3 Base NPCs</span>
+            <span class="unlock-tag">Daily Events ×2</span>
+            <span class="unlock-tag">Basic Job Market</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="level-item" style="--item-color: var(--cyan)">
+        <div class="level-node">💼</div>
+        <div class="level-card">
+          <div class="level-title">The Employed</div>
+          <div class="level-rank">REPUTATION: 20–45 · CITY: Metro City</div>
+          <div class="level-desc">You've landed a first job through speaking skill alone. Now you navigate office politics, manager feedback, and client-facing pressure. Every meeting is a consequence event. Colleagues remember how you behaved last week.</div>
+          <div class="level-unlocks">
+            <span class="unlock-tag">Office Simulation</span>
+            <span class="unlock-tag">Manager NPC</span>
+            <span class="unlock-tag">Daily Events ×4</span>
+            <span class="unlock-tag">Multiplayer: Beginner</span>
+            <span class="unlock-tag">Memory System Active</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="level-item" style="--item-color: var(--gold)">
+        <div class="level-node">🧗</div>
+        <div class="level-card">
+          <div class="level-title">The Climber</div>
+          <div class="level-rank">REPUTATION: 45–70 · CITY: Capital City + Tokyo</div>
+          <div class="level-desc">You're not just surviving — you're networking. Investor meetings. Keynote applications. International calls with accent challenges. Your communication style must adapt across cultures. Characters now have complex emotional histories with you.</div>
+          <div class="level-unlocks">
+            <span class="unlock-tag">International NPCs</span>
+            <span class="unlock-tag">Culture-Shift Events</span>
+            <span class="unlock-tag">Press Interviews</span>
+            <span class="unlock-tag">Multiplayer: Advanced</span>
+            <span class="unlock-tag">Rival System</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="level-item" style="--item-color: var(--amber)">
+        <div class="level-node">🏢</div>
+        <div class="level-card">
+          <div class="level-title">The Leader</div>
+          <div class="level-rank">REPUTATION: 70–90 · CITIES: NYC + London + Dubai</div>
+          <div class="level-desc">You lead teams, manage crises, address boards, and represent companies. One mishandled press conference can tank your reputation 20 points. Multiplayer missions require coordinating cross-cultural teams under pressure.</div>
+          <div class="level-unlocks">
+            <span class="unlock-tag">Board Room Events</span>
+            <span class="unlock-tag">Crisis Scenarios</span>
+            <span class="unlock-tag">Multiplayer: Global</span>
+            <span class="unlock-tag">Legacy System</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="level-item" style="--item-color: var(--rose)">
+        <div class="level-node">🌍</div>
+        <div class="level-card">
+          <div class="level-title">The Global Figure</div>
+          <div class="level-rank">REPUTATION: 90–100 · ALL CITIES · LEGACY MODE</div>
+          <div class="level-desc">You speak to the world. UN panels. Global summits. Every word moves markets. NPCs across all cities reference your past. A careless statement echoes for weeks. Your communication impact determines your global legacy score — and unlocks a new game cycle.</div>
+          <div class="level-unlocks">
+            <span class="unlock-tag">UN Summit Events</span>
+            <span class="unlock-tag">Full NPC Network</span>
+            <span class="unlock-tag">Legacy Speeches</span>
+            <span class="unlock-tag">New Game+ Unlock</span>
+            <span class="unlock-tag">Mentor Mode</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ ECONOMY ═══════════════════ -->
+<section class="econ-section">
+  <div class="container">
+    <p class="section-label">Three-Currency Economy</p>
+    <h2 class="section-title">What Your Words Are Worth</h2>
+    <p class="section-body">Every conversation produces and costs currency. Managing all three simultaneously is the core strategic challenge of VoiceLife.</p>
+
+    <div class="econ-grid">
+      <div class="econ-card" style="--econ-color: var(--gold)">
+        <span class="econ-icon">⭐</span>
+        <div class="econ-title">Reputation</div>
+        <div class="econ-val" style="--fill-color: var(--gold)">REP</div>
+        <p class="econ-desc">The social currency. Earns access to cities, NPCs, and opportunities. Built through consistency, honesty, and social impact. Damaged by broken promises, arrogance, and avoiding conflict. Cannot be bought — only earned through speaking.</p>
+      </div>
+      <div class="econ-card" style="--econ-color: var(--cyan)">
+        <span class="econ-icon">💪</span>
+        <div class="econ-title">Confidence</div>
+        <div class="econ-val" style="--fill-color: var(--cyan)">CON</div>
+        <p class="econ-desc">The personal currency. Your internal state that shapes every conversation. High confidence = lower filler words, better pace, stronger eye contact simulation. Drops after failed events. Restored through successful low-stakes conversations and preparation rituals.</p>
+      </div>
+      <div class="econ-card" style="--econ-color: var(--rose)">
+        <span class="econ-icon">⚡</span>
+        <div class="econ-title">Comm. Impact</div>
+        <div class="econ-val" style="--fill-color: var(--rose)">IMP</div>
+        <p class="econ-desc">The influence currency. Measures how much your words move others to action. Earned through persuasive, clear, emotionally resonant speaking. Spent to unlock multiplayer mission leadership, global events, and press appearances.</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 1.5px; background: var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px;">
+      <div style="background: var(--void); padding: 2.5rem 2rem;">
+        <div style="font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--gold); letter-spacing: 0.15em; margin-bottom: 1.25rem; text-transform: uppercase;">How You Earn</div>
+        <div style="display: flex; flex-direction: column; gap: 0.75rem; font-family: 'Crimson Pro', serif; font-size: 1rem; color: var(--muted); line-height: 1.5;">
+          <div>✦ Getting promoted through persuasive performance reviews</div>
+          <div>✦ Successfully navigating a difficult cultural conversation</div>
+          <div>✦ Being cited or recommended by an NPC to their network</div>
+          <div>✦ Completing multiplayer missions as team leader</div>
+          <div>✦ Delivering a high-scoring public presentation</div>
+          <div>✦ Going 7 days without a major communication failure</div>
+        </div>
+      </div>
+      <div style="background: var(--void); padding: 2.5rem 2rem;">
+        <div style="font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--rose); letter-spacing: 0.15em; margin-bottom: 1.25rem; text-transform: uppercase;">How You Lose</div>
+        <div style="display: flex; flex-direction: column; gap: 0.75rem; font-family: 'Crimson Pro', serif; font-size: 1rem; color: var(--muted); line-height: 1.5;">
+          <div>✦ Contradicting a previous statement an NPC remembers</div>
+          <div>✦ Missing a time-sensitive event without explanation</div>
+          <div>✦ Excessive filler words in a high-stakes conversation</div>
+          <div>✦ Abandoning a multiplayer mission mid-session</div>
+          <div>✦ Being reported by an NPC for dishonesty</div>
+          <div>✦ Losing a public debate to a rival character</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ MULTIPLAYER ═══════════════════ -->
+<section class="multi-section">
+  <div class="container">
+    <p class="section-label">Multiplayer Voice Missions</p>
+    <h2 class="section-title">Speak Together. Win Together.</h2>
+    <p class="section-body">Synchronous voice rooms where 2–6 players tackle time-pressured missions. Only voice communication is allowed. One player's hesitation affects the whole team's outcome.</p>
+
+    <div class="mission-cards">
+      <div class="mission-card" style="--mission-color: var(--cyan)">
+        <div class="mission-header">
+          <span class="mission-type">🎯 Negotiation Mission</span>
+          <div class="mission-players">
+            <div class="player-dot">👤</div>
+            <div class="player-dot">👤</div>
+          </div>
+        </div>
+        <div class="mission-body">
+          <div class="mission-name">The Merger Call</div>
+          <div class="mission-desc">Two players represent opposing companies in a ₹50CR merger negotiation. You must reach an agreement that both sides can live with — in 20 real minutes — with an AI board watching every word.</div>
+          <div class="mission-skills">
+            <span class="skill-pip">Negotiation</span>
+            <span class="skill-pip">Active Listening</span>
+            <span class="skill-pip">Concession Strategy</span>
+          </div>
+          <div class="mission-reward">
+            <span>Success Reward:</span>
+            <span class="reward-val">+REP 35 · +IMP 40 · VoiceCoin 2,000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mission-card" style="--mission-color: var(--rose)">
+        <div class="mission-header">
+          <span class="mission-type">🚨 Crisis Mission</span>
+          <div class="mission-players">
+            <div class="player-dot">👤</div>
+            <div class="player-dot">👤</div>
+            <div class="player-dot">👤</div>
+            <div class="player-dot">👤</div>
+          </div>
+        </div>
+        <div class="mission-body">
+          <div class="mission-name">Midnight Emergency</div>
+          <div class="mission-desc">A product failure affects 100,000 users. Four players must coordinate — one handles press, one handles the client, one manages the engineering team, one briefs the board. Communication must be seamless and consistent.</div>
+          <div class="mission-skills">
+            <span class="skill-pip">Crisis Communication</span>
+            <span class="skill-pip">Coordination</span>
+            <span class="skill-pip">Clarity Under Pressure</span>
+          </div>
+          <div class="mission-reward">
+            <span>Success Reward:</span>
+            <span class="reward-val">+REP 50 · +CON 30 · VoiceCoin 3,500</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mission-card" style="--mission-color: var(--gold)">
+        <div class="mission-header">
+          <span class="mission-type">🌍 Cultural Mission</span>
+          <div class="mission-players">
+            <div class="player-dot">👤</div>
+            <div class="player-dot">👤</div>
+            <div class="player-dot">👤</div>
+          </div>
+        </div>
+        <div class="mission-body">
+          <div class="mission-name">The Tokyo Partnership</div>
+          <div class="mission-desc">Three players must close a partnership with a Japanese firm — but the AI characters require formal register, respect for silence, and indirect communication styles. Western directness will tank the deal.</div>
+          <div class="mission-skills">
+            <span class="skill-pip">Cultural Sensitivity</span>
+            <span class="skill-pip">Formal Register</span>
+            <span class="skill-pip">Reading Subtext</span>
+          </div>
+          <div class="mission-reward">
+            <span>Success Reward:</span>
+            <span class="reward-val">+REP 42 · Tokyo Access · VoiceCoin 2,800</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ CITIES ═══════════════════ -->
+<section class="cities-section">
+  <div class="container">
+    <p class="section-label">World Map</p>
+    <h2 class="section-title">Cities Unlock Through Speech</h2>
+    <p class="section-body">Each city introduces new cultural contexts, economic conditions, character types, and communication challenges. You don't travel by choice — you qualify by reputation.</p>
+
+    <div class="cities-row">
+      <div class="city-card">
+        <div class="city-bg">🏘️</div>
+        <span class="city-icon">🏘️</span>
+        <div class="city-name">Hometown</div>
+        <div class="city-req">Start Here</div>
+      </div>
+      <div class="city-card">
+        <div class="city-bg">🌆</div>
+        <span class="city-icon">🌆</span>
+        <div class="city-name">Metro City</div>
+        <div class="city-req">REP ≥ 20</div>
+      </div>
+      <div class="city-card">
+        <div class="city-bg">🗼</div>
+        <span class="city-icon">🗼</span>
+        <div class="city-name">Tokyo</div>
+        <div class="city-req">REP ≥ 50</div>
+      </div>
+      <div class="city-card locked">
+        <div class="city-locked-icon">🔒</div>
+        <div class="city-bg">🗽</div>
+        <span class="city-icon">🗽</span>
+        <div class="city-name">New York</div>
+        <div class="city-req">IMP ≥ 65</div>
+      </div>
+      <div class="city-card locked">
+        <div class="city-locked-icon">🔒</div>
+        <div class="city-bg">🎡</div>
+        <span class="city-icon">🎡</span>
+        <div class="city-name">London</div>
+        <div class="city-req">CON ≥ 70</div>
+      </div>
+      <div class="city-card locked">
+        <div class="city-locked-icon">🔒</div>
+        <div class="city-bg">🕌</div>
+        <span class="city-icon">🕌</span>
+        <div class="city-name">Dubai</div>
+        <div class="city-req">REP ≥ 80</div>
+      </div>
+      <div class="city-card locked">
+        <div class="city-locked-icon">🔒</div>
+        <div class="city-bg">🦁</div>
+        <span class="city-icon">🦁</span>
+        <div class="city-name">Singapore</div>
+        <div class="city-req">IMP ≥ 80</div>
+      </div>
+      <div class="city-card locked">
+        <div class="city-locked-icon">🔒</div>
+        <div class="city-bg">🏛️</div>
+        <span class="city-icon">🏛️</span>
+        <div class="city-name">Brussels</div>
+        <div class="city-req">REP ≥ 92</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ MEMORY ═══════════════════ -->
+<section class="mem-section">
+  <div class="container">
+    <p class="section-label">Persistent Memory System</p>
+    <h2 class="section-title">The World Remembers</h2>
+    <p class="section-body">Every conversation you have is stored in a character-specific memory graph. NPCs reference past events, hold grudges, repay kindness, and spread your reputation — both good and bad.</p>
+
+    <div class="memory-cards">
+      <div class="memory-card" style="--mem-color: var(--cyan)">
+        <div class="memory-date">WEEK 1 · DAY 3</div>
+        <div class="memory-event">Admitted a mistake to Sarah Chen before she noticed</div>
+        <div class="memory-impact">During the onboarding process, you proactively disclosed an error in your submitted portfolio rather than hoping it wouldn't be spotted.</div>
+        <div class="memory-effect">Sarah's Trust Permanently +15. Will recommend you to two colleagues in Week 6.</div>
+      </div>
+
+      <div class="memory-card" style="--mem-color: var(--rose)">
+        <div class="memory-date">WEEK 3 · DAY 1</div>
+        <div class="memory-event">Interrupted Marcus Okafor mid-sentence</div>
+        <div class="memory-impact">You cut in before he finished a thought in the networking call. He made no comment at the time — but logged the disrespect.</div>
+        <div class="memory-effect">Marcus: Guarded. Will not send introduction until rep repair event completed.</div>
+      </div>
+
+      <div class="memory-card" style="--mem-color: var(--gold)">
+        <div class="memory-date">WEEK 7 · DAY 4</div>
+        <div class="memory-event">Defended a colleague publicly in a meeting</div>
+        <div class="memory-impact">When your manager criticized Aisha's work unfairly in a group call, you spoke up calmly in her defense with specific evidence. Two people were listening.</div>
+        <div class="memory-effect">Aisha: Loyal. Will support your promotion candidacy. Team morale +8 permanent.</div>
+      </div>
+
+      <div class="memory-card" style="--mem-color: var(--amber)">
+        <div class="memory-date">WEEK 11 · DAY 2</div>
+        <div class="memory-event">Led the crisis response without panicking</div>
+        <div class="memory-impact">Your steady voice and clear action plan during the data breach emergency became a defining moment. Three board members reviewed the recording.</div>
+        <div class="memory-effect">Board Confidence +25. Promotion board discussion scheduled. Priya Sharma informed.</div>
+      </div>
+
+      <div class="memory-card" style="--mem-color: var(--accent)">
+        <div class="memory-date">WEEK 14 · DAY 6</div>
+        <div class="memory-event">Failed to follow up on a promised introduction</div>
+        <div class="memory-impact">You told Chen Li you would connect her with a contact by Friday. You forgot. She mentioned it to two others in her network.</div>
+        <div class="memory-effect">Chen Li: Disappointed. Network warning issued. 3 NPCs now "cautious" toward you.</div>
+      </div>
+
+      <div class="memory-card" style="--mem-color: var(--rose)">
+        <div class="memory-date">WEEK 19 · DAY 1</div>
+        <div class="memory-event">Reframed an investor objection with precision</div>
+        <div class="memory-impact">In the Priya Sharma pitch, you turned a market size challenge into a return-on-investment argument without defensiveness. The partner room discussed it afterward.</div>
+        <div class="memory-effect">Priya: Impressed. Full partner network introduction unlocked. Singapore opens.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<div class="divider"></div>
+<footer class="footer">
+  <div class="footer-logo">VoiceLife</div>
+  <p class="footer-tagline">Every word builds your world. Every silence costs you one.</p>
+  <div style="font-family: 'Space Mono', monospace; font-size: 0.65rem; color: var(--border); letter-spacing: 0.2em; margin-bottom: 1.5rem; text-transform: uppercase;">Full System Design · AI Behavior Model · Progression Economy · Multiplayer Architecture</div>
+  <div class="footer-links">
+    <a href="#" class="footer-link">Core Loop</a>
+    <a href="#" class="footer-link">AI Model</a>
+    <a href="#" class="footer-link">Conversations</a>
+    <a href="#" class="footer-link">Economy</a>
+    <a href="#" class="footer-link">Multiplayer</a>
+    <a href="#" class="footer-link">Memory System</a>
+    <a href="#" class="footer-link">Cities</a>
+  </div>
+</footer>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.conv-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.conv-panel').forEach(p => p.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('panel-' + id).classList.add('active');
+  }
+</script>
+
+</body>
+</html>
